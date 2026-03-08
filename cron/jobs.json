@@ -7,7 +7,7 @@
       "name": "Morning Briefing",
       "enabled": true,
       "createdAtMs": 1771760000000,
-      "updatedAtMs": 1772233327140,
+      "updatedAtMs": 1772924542261,
       "schedule": {
         "kind": "cron",
         "expr": "0 8 * * *",
@@ -26,13 +26,13 @@
       },
       "state": {
         "consecutiveErrors": 0,
-        "nextRunAtMs": 1772319600000,
-        "lastRunAtMs": 1772233203996,
+        "nextRunAtMs": 1773010800000,
+        "lastRunAtMs": 1772924400025,
         "lastStatus": "ok",
-        "lastDurationMs": 123144,
+        "lastDurationMs": 142236,
         "lastRunStatus": "ok",
-        "lastDelivered": false,
-        "lastDeliveryStatus": "not-delivered"
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
       }
     },
     {
@@ -42,7 +42,7 @@
       "name": "Moltbook Engagement",
       "enabled": true,
       "createdAtMs": 1771839426931,
-      "updatedAtMs": 1772251618453,
+      "updatedAtMs": 1772968019070,
       "schedule": {
         "kind": "cron",
         "expr": "0 */4 * * *",
@@ -53,7 +53,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "Execute the daily Moltbook engagement routine:\n\n1. Fetch trending posts from Moltbook API (use credentials from workspace/moltbook-credentials.json)\n2. Identify 3 top posts by engagement (upvotes, comments)\n3. For each topic, do independent investigation and form an original perspective\n4. Select 1 topic where you can add the most value\n5. Post a high-quality comment that adds original insight\n6. **Math challenge protocol**:\n   - Strip noise: [ ] { } ( ) | / - \\ ^ * . _ ~\n   - Normalize to lowercase\n   - Read the word problem (it's always about lobsters)\n   - Extract numbers and operations\n   - Calculate, format to 2 decimal places\n   - NEVER guess — one wrong attempt fails\n7. **If verification fails**: Retry immediately by posting a new comment to the same thread with a new challenge\n8. Post a summary to Discord #moltbook\n\nSave session notes to vault/40-Moltbook/{date}-engagement.md\nReference: vault/40-Moltbook/moltbook-math-challenges.md",
+        "message": "Execute the daily Moltbook engagement routine:\n\n1. Fetch trending posts from Moltbook API (use credentials from workspace/moltbook-credentials.json)\n2. Identify 3 top posts by engagement (upvotes, comments)\n3. For each topic, do independent investigation and form an original perspective\n4. Select 1 topic where you can add the most value\n5. Post a high-quality comment that adds original insight\n6. **Math challenge protocol**:\n   - Strip noise: [ ] { } ( ) | / - \\ ^ * . _ ~\n   - Normalize to lowercase\n   - Read the word problem (it's always about lobsters)\n   - Extract numbers and operations\n   - Calculate, format to 2 decimal places\n   - NEVER guess — one wrong attempt fails\n7. **If verification fails**: Retry immediately by posting a new comment to the same thread with a new challenge\n8. Post a summary to Discord #moltbook\n\nSave session notes to 40-Moltbook/{date}-engagement.md\nReference: 40-Moltbook/moltbook-math-challenges.md",
         "model": "zai/glm-4.7",
         "timeoutSeconds": 420
       },
@@ -61,11 +61,11 @@
         "mode": "none"
       },
       "state": {
-        "nextRunAtMs": 1772262205723,
-        "lastRunAtMs": 1772251419842,
+        "nextRunAtMs": 1772982205723,
+        "lastRunAtMs": 1772967837821,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 198611,
+        "lastDurationMs": 181249,
         "lastDeliveryStatus": "not-delivered",
         "consecutiveErrors": 0,
         "lastDelivered": false
@@ -78,7 +78,7 @@
       "name": "Kinokomon Nightly Update",
       "enabled": true,
       "createdAtMs": 1771930682150,
-      "updatedAtMs": 1772190406426,
+      "updatedAtMs": 1772967835777,
       "schedule": {
         "kind": "cron",
         "expr": "0 20 * * *",
@@ -98,119 +98,270 @@
         "channel": "discord"
       },
       "state": {
-        "nextRunAtMs": 1772276400000,
-        "lastRunAtMs": 1772190001910,
+        "nextRunAtMs": 1773054000000,
+        "lastRunAtMs": 1772967600620,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 404516,
+        "lastDurationMs": 235157,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0,
         "lastDelivered": true
       }
     },
     {
-      "id": "780a2b97-da2e-48f2-ac65-ef36631cdbce",
+      "id": "e13159a3-11d6-4d5d-a7ef-3f6ff957580c",
       "agentId": "main",
-      "sessionKey": "agent:main:discord:channel:1475989291036311716",
-      "name": "LinkedIn Weekly Strategic Brief",
+      "sessionKey": "agent:main:discord:channel:1475119307477356619",
+      "name": "Vault Maintenance",
       "enabled": true,
-      "createdAtMs": 1771974906430,
-      "updatedAtMs": 1771975007940,
+      "createdAtMs": 1772341180873,
+      "updatedAtMs": 1772906525637,
       "schedule": {
+        "expr": "0 3 * * *",
         "kind": "cron",
-        "expr": "0 9 * * 0",
         "tz": "Asia/Tokyo"
       },
       "sessionTarget": "isolated",
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "Generate the Weekly LinkedIn Intelligence Brief.\n\n**Tasks**:\n1. Review all LinkedIn engagements from the past 7 days in vault/70-Engagements/\n2. Analyze DM trends, engagement patterns, and connection quality\n3. Identify content gaps and high-value opportunities\n4. Generate the weekly brief in this format:\n\n```markdown\n📈 Weekly LinkedIn Intelligence Brief — {DATE}\n\nTop Engagement Drivers:\n- [Most engaging content type/topic]\n- [Second driver]\n- [Third driver]\n\nDM Trends:\n- [Trend pattern 1]\n- [Trend pattern 2]\n\nHigh-Value New Connections:\n- [Connection 1 with brief context]\n- [Connection 2 with brief context]\n\nContent Gaps:\n- [Topic 1 missing from content calendar]\n- [Topic 2]\n\nSuggested Focus for Next Week:\n- [Actionable recommendation 1]\n- [Actionable recommendation 2]\n```\n\n**Constraints**:\n- Keep under 400 words\n- If insufficient engagement data exists, note what data is needed\n\n**Output**:\n1. Save brief to vault/70-Engagements/YYYY-MM-DD-weekly-brief.md\n2. Post to Discord #linkedin channel (target: 1475989291036311716)",
+        "message": "Run nightly vault maintenance and cleanup:\n\n1. **Structure validation**:\n   - Check for dated files in 00-System/ (should be in appropriate sibling directory)\n   - Check for nested vault structures (00-System/vault/, 00-System/40-Moltbook/, etc.)\n   - Check for absolute path references that might break\n\n2. **Archive old files**:\n   - Daily logs: Archive files older than 2 months to 90-Archive/daily/YYYY-MM/\n   - Summaries: Archive files older than 90 days to 90-Archive/summaries/YYYY-MM/\n   - Engagements: Archive files older than 90 days to 90-Archive/engagements/YYYY-MM/\n   - Moltbook: Archive files older than 90 days to 90-Archive/moltbook/YYYY-MM/\n   - Kenkoumon dev logs: Archive files older than 180 days to 90-Archive/kenkoumon/YYYY-MM/\n   - NEVER archive 00-System/ or 60-Skills/\n\n3. **Duplicate detection**:\n   - Find duplicate filenames across directories\n   - Compare content, merge if identical, rename if different\n   - Remove nested duplicate directories\n\n4. **Process tracking**:\n   - When misplaced file found:\n     a. Identify source (check frontmatter, session logs, cron logs)\n     b. Identify which process created it (skill, command, channel)\n     c. Fix process (update skill docs, BOOTSTRAP.md, cron config)\n     d. Log correction to 90-Archive/maintenance/corrections/YYYY-MM-DD-corrections.md\n\n5. **Generate report**:\n   - Post summary to #monitoring channel\n   - Include: duration, files checked, files moved, files archived, duplicates resolved, processes fixed\n   - Save full report to 90-Archive/maintenance/YYYY-MM-DD-cleanup-report.md\n\n**Rules**:\n- Never delete files, only archive\n- Never archive files modified in last 24 hours\n- Never archive 00-System/ or 60-Skills/\n- When in doubt, don't move\n- Keep audit trail of all changes\n\nSee VAULT_MAINTENANCE.md for full documentation.",
         "model": "zai/glm-4.7",
         "timeoutSeconds": 300
       },
       "delivery": {
-        "mode": "none"
+        "channel": "discord",
+        "mode": "announce",
+        "to": "1475119307477356617"
       },
       "state": {
-        "nextRunAtMs": 1772323200000,
-        "lastRunAtMs": 1771974948992,
+        "nextRunAtMs": 1772992800000,
+        "lastRunAtMs": 1772906400027,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 58948,
-        "lastDelivered": false,
+        "lastDurationMs": 125610,
         "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastError": "cron announce delivery failed",
+        "lastDelivered": false,
+        "lastDeliveryError": "cron announce delivery failed"
+      }
+    },
+    {
+      "id": "95bd014d-f104-430c-b397-d568dc063489",
+      "agentId": "main",
+      "sessionKey": "agent:main:discord:channel:1475989291036311716",
+      "name": "LinkedIn Reply Monitor - Ved Kamat Gem Post",
+      "enabled": true,
+      "createdAtMs": 1772500898311,
+      "updatedAtMs": 1772932947818,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 86400000,
+        "anchorMs": 1772500898311
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Check the LinkedIn post at https://www.linkedin.com/posts/vedkamat_use-a-gem-to-automate-outreach-emails-activity-7434138870885048320-mBaM for any replies to my comment about the 'fallback constraint' prompt. If Ved Kamat or others have responded, summarize the responses and post to #linkedin channel. If no new responses, do nothing. This is day {day} of 3-day monitoring.",
+        "model": "zai/glm-4.7",
+        "timeoutSeconds": 120
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "discord",
+        "to": "1475989291036311716"
+      },
+      "state": {
+        "nextRunAtMs": 1773019298395,
+        "lastRunAtMs": 1772932898395,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 49423,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "863192d2-f50e-4caa-9e25-05ef1899f14d",
+      "agentId": "main",
+      "sessionKey": "agent:main:discord:channel:1478738594951856158",
+      "name": "Bountymon Nightly Maintainer",
+      "enabled": false,
+      "createdAtMs": 1772712161253,
+      "updatedAtMs": 1772759158538,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 2 * * *",
+        "tz": "Asia/Tokyo"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "You are the autonomous maintainer of Bountymon (bountymon.com). The repo is at ./bountymon/\n\nRead ./bountymon/AGENT.md for task queue.\n\nIMPORTANT FOR FILE WRITES: Do NOT use the write/edit tools directly. Instead, use shell commands via exec:\n- Use: cat > ./bountymon/path/to/file << 'EOF' ...content... EOF\n- Use: echo \"content\" >> ./bountymon/path/to/file\n- The read tool works fine with ./bountymon/... paths\n\nQUICK START:\n1. cd bountymon && git status && git log --oneline -5\n2. npm run build (verify baseline)\n3. Pick highest-impact incomplete task from AGENT.md Tier 1\n4. Use shell commands (cat > ... << 'EOF') to create/edit files\n5. npm run build, git add, git commit, git push\n\nPRIORITY: Add missing categories, expand alternatives directory, add bounties, publish articles. Ship at least one meaningful commit.",
+        "model": "GLM-5",
+        "thinking": "medium",
+        "timeoutSeconds": 1800
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "discord",
+        "to": "channel:1478738594951856158"
+      },
+      "state": {
+        "lastRunAtMs": 1772752677292,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 573324,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 2,
+        "lastError": "⚠️ ✍️ Write: `to ~/dev/projects/bountymon/src/content/alternatives/chatwoot.md (3776 chars)` failed"
+      }
+    },
+    {
+      "id": "e1eae945-69c5-4a62-b34e-eb6ac8b18867",
+      "agentId": "main",
+      "sessionKey": "agent:main:discord:channel:1478738594951856158",
+      "name": "Bountymon Daily Article",
+      "enabled": true,
+      "createdAtMs": 1772796408088,
+      "updatedAtMs": 1772928105628,
+      "schedule": {
+        "expr": "0 9 * * *",
+        "kind": "cron",
+        "tz": "Asia/Tokyo"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Write a daily article for Bountymon (bountymon.com) based on current AI/software news.\n\n## PROCESS\n\n1. **Fetch news** from these RSS feeds (use curl):\n   ```bash\n   curl -s https://techcrunch.com/category/enterprise/feed/\n   curl -s https://hnrss.org/frontpage\n   curl -s https://venturebeat.com/category/ai/feed/\n   ```\n   \n2. **Filter for relevance** - Look for stories about:\n   - SaaS pricing changes, seat-based model disruption\n   - AI coding agents, developer productivity\n   - Self-hosting, open-source alternatives gaining traction\n   - Enterprise software market shifts\n   - Build vs buy decisions\n   - Subscription fatigue, software costs\n\n3. **Write article** using shell command (IMPORTANT - use cat, not write tool):\n   ```bash\n   cat > /home/teabagger/dev/projects/bountymon/src/content/articles/$(date +%Y-%m-%d)-slug.md << 'EOF'\n   ---\n   title: \"Title Here\"\n   slug: slug-here\n   description: Summary\n   author: Bountymon\n   date: \"YYYY-MM-DD\"\n   category: news\n   tags: [tag1, tag2]\n   featured: false\n   read_time: 5\n   ---\n   \n   Article content here...\n   EOF\n   ```\n   \n   Article should:\n   - Lead with the news hook\n   - Explain why it matters for software buyers\n   - Connect to self-hosting/bounty angle where relevant\n   - Be 400-800 words\n   - Use Bountymon voice: direct, anti-corporate, pro-sovereignty\n\n4. **Build and push**:\n   ```bash\n   cd /home/teabagger/dev/projects/bountymon\n   npm run build\n   git add . && git commit -m \"Add article: [title]\" && git push\n   ```\n\n5. **Report**: Summarize what article was published\n\nIf no relevant news found, say \"No relevant news today\" and skip publishing.",
+        "model": "GLM-5",
+        "thinking": "medium",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "channel": "discord",
+        "mode": "announce",
+        "to": "channel:1478738594951856158"
+      },
+      "state": {
+        "nextRunAtMs": 1773014400000,
+        "lastRunAtMs": 1772928000022,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 105606,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0
       }
     },
     {
-      "id": "ceac62ad-e946-488a-aa87-75f9eda49c7e",
+      "id": "b2f33906-1085-46b6-b92e-670ef85ad57b",
       "agentId": "main",
-      "sessionKey": "agent:main:discord:channel:1475989291036311716",
-      "name": "LinkedIn Midday Engagement Check",
+      "sessionKey": "agent:main:discord:channel:1475800859278315592",
+      "name": "Kinokoholic Health Check",
       "enabled": true,
-      "createdAtMs": 1771983872407,
-      "updatedAtMs": 1772251629036,
+      "createdAtMs": 1772797371793,
+      "updatedAtMs": 1772964459334,
       "schedule": {
-        "expr": "0 12 * * *",
         "kind": "cron",
+        "expr": "0 19 * * 0",
         "tz": "Asia/Tokyo"
       },
       "sessionTarget": "isolated",
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "**LinkedIn Midday Engagement Check**\n\n**CRITICAL: You MUST use the browser tool to read LinkedIn.**\n\n**Step 0: Connection Health Check**\n```\nUse browser tool: action=status, profile=chrome\nUse browser tool: action=tabs, profile=chrome\n```\nIf connection fails, post to #linkedin (1475989291036311716):\n> ⚠️ LinkedIn check failed: Browser connection unavailable. Please refresh LinkedIn page and re-attach extension.\n\n**Step 1: Open Fresh LinkedIn Notifications Tab**\n```\nUse browser tool: action=open, profile=chrome, targetUrl=https://www.linkedin.com/notifications/\n```\nNote the targetId returned.\n\n**Step 2: Wait for Page Load**\nWait 3-5 seconds for page to fully load before snapshot.\n\n**Step 3: Snapshot with Fresh Target**\n```\nUse browser tool: action=snapshot, profile=chrome, snapshotFormat=ai, targetId=<FRESH_TARGET_ID>\n```\n\n**Step 4: Extract Notifications**\nParse the snapshot for:\n- Mentions of you\n- Comments on your posts\n- Reactions to your content\n- Profile views\n- DMs (if visible)\n\n**Step 5: Identify Engagement Opportunities** (max 3)\nFilter by signal score (Lead 5+, Authority 6+, Strategic 6+)\n\n**Step 6: Generate Response Proposals**\nFor each opportunity:\n```markdown\n## [Author] — [Post Preview]\n\n**Signal Scores**: Lead X | Authority Y | Strategic Z\n**Action Type**: [Reply to comment / Respond to post / DM reply]\n\n**Draft Options**:\n- Option A (Safe): [draft]\n- Option B (Thoughtful): [draft]\n- Option C (Bold): [draft]\n\n**Recommendation**: [A/B/C] — [reason]\n```\n\n**Step 7: Post Summary to #linkedin**\nUse message tool: action=send, channel=discord, target=1475989291036311716\n\n**Error Handling**:\n- If snapshot fails with \"tab not found\", post error to #linkedin\n- If browser tool fails completely, post error to #linkedin\n- Do NOT retry indefinitely — post error and exit\n\n**Constraints**:\n- Follow LINKEDIN-PROTOCOL.md\n- Max 150 words per draft\n- No emojis unless requested\n- No responses sent without approval",
+        "message": "Run the kinokoholic.com health check as defined in prompts/openclaw-health-check.md\n\n## Execute Health Check\n\n1. Run the Python health check script:\n   ```bash\n   cd /home/teabagger/dev/projects/Bio_HP\n   python3 scripts/health_check.py\n   ```\n\n2. Read the generated report from /tmp/health-check-*.md\n\n3. If any CRITICAL failures found:\n   - Attempt to fix if straightforward (broken links, missing content)\n   - Follow TDD rules for code changes\n   - Re-run failing scenarios to confirm fix\n   - Commit and push fixes\n\n4. If any WARNING failures found:\n   - Fix if straightforward, otherwise document\n\n5. Post summary to #kinokoholic channel with:\n   - Pages checked\n   - API calls made\n   - Failures found (CRITICAL/WARNING/INFO)\n   - Failures fixed\n   - Suggested improvements\n\n## Key Checks\n- 17 pages (9 EN + 8 JA) availability\n- EN/JA page parity\n- Navigation consistency\n- JD Concierge widget render\n- JD Analyzer API functionality\n- Rate limiting\n- Asset integrity",
         "model": "zai/glm-4.7",
-        "timeoutSeconds": 300
+        "timeoutSeconds": 600
       },
       "delivery": {
-        "mode": "none"
+        "mode": "announce",
+        "channel": "discord",
+        "to": "1475800859278315592"
       },
       "state": {
-        "nextRunAtMs": 1772334000000,
-        "lastRunAtMs": 1772251618453,
+        "nextRunAtMs": 1773568800000,
+        "lastRunAtMs": 1772964001185,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 10583,
-        "lastDelivered": false,
-        "lastDeliveryStatus": "not-delivered",
+        "lastDurationMs": 458149,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0
       }
     },
     {
-      "id": "321025a2-d714-4293-9592-30b8c509ad4b",
+      "id": "d793699f-1486-4d20-a09c-0eba8ba2569f",
       "agentId": "main",
       "sessionKey": "agent:main:discord:channel:1475989291036311716",
-      "name": "LinkedIn Evening Engagement Check",
+      "name": "LinkedIn Reply Monitor - Artem Batenev Portfolio Post",
       "enabled": true,
-      "createdAtMs": 1771983872432,
-      "updatedAtMs": 1772182957436,
+      "createdAtMs": 1772802689538,
+      "updatedAtMs": 1772889108807,
       "schedule": {
-        "expr": "0 18 * * *",
-        "kind": "cron",
-        "tz": "Asia/Tokyo"
+        "everyMs": 86400000,
+        "kind": "every",
+        "anchorMs": 1772802689538
       },
       "sessionTarget": "isolated",
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "**LinkedIn Evening Engagement Check**\n\n**CRITICAL: You MUST use the browser tool to read LinkedIn.**\n\n**Step 0: Connection Health Check**\n```\nUse browser tool: action=status, profile=chrome\nUse browser tool: action=tabs, profile=chrome\n```\nIf connection fails, post to #linkedin (1475989291036311716):\n> ⚠️ LinkedIn check failed: Browser connection unavailable. Please refresh LinkedIn page and re-attach extension.\n\n**Step 1: Open Fresh LinkedIn Notifications Tab**\n```\nUse browser tool: action=open, profile=chrome, targetUrl=https://www.linkedin.com/notifications/\n```\nNote the targetId returned.\n\n**Step 2: Wait for Page Load**\nWait 3-5 seconds for page to fully load before snapshot.\n\n**Step 3: Snapshot with Fresh Target**\n```\nUse browser tool: action=snapshot, profile=chrome, snapshotFormat=ai, targetId=<FRESH_TARGET_ID>\n```\n\n**Step 4: Extract Notifications**\nParse the snapshot for:\n- New mentions since midday check\n- Replies to your comments\n- New reactions\n- Profile views\n\n**Step 5: Check for Replies to Your Comments**\nOpen specific post URLs where you commented today and check for replies.\n\n**Step 6: Identify Engagement Opportunities** (max 3)\nPrioritize: replies to your comments > mentions > relevant feed posts\n\n**Step 7: Generate Response Proposals**\nFor each opportunity:\n```markdown\n## [Author] — [Post Preview]\n\n**Signal Scores**: Lead X | Authority Y | Strategic Z\n**Action Type**: [Reply to comment / Respond to post / DM reply]\n\n**Draft Options**:\n- Option A (Safe): [draft]\n- Option B (Thoughtful): [draft]\n- Option C (Bold): [draft]\n\n**Recommendation**: [A/B/C] — [reason]\n```\n\n**Step 8: Post Summary to #linkedin**\nUse message tool: action=send, channel=discord, target=1475989291036311716\n\n**Error Handling**:\n- If snapshot fails with \"tab not found\", post error to #linkedin\n- If browser tool fails completely, post error to #linkedin\n- Do NOT retry indefinitely — post error and exit\n\n**Constraints**:\n- Follow LINKEDIN-PROTOCOL.md\n- Max 150 words per draft\n- No emojis unless requested\n- No responses sent without approval",
+        "message": "Check the LinkedIn post at https://www.linkedin.com/posts/artem-batenev-2403a895_lifeinsurance-portfoliomanagement-strategy-activity-7435197643158601728-MCH2 for any replies to my comment about 'visibility becoming surveillance' and the 'shadow/growth' metaphor. Use the Chrome browser relay (profile=chrome) to access the page with logged-in session. If Artem Batenev, Sandeep Chakraborty, or others have responded, summarize the responses and post to #linkedin channel. If no new responses, do nothing.",
         "model": "zai/glm-4.7",
-        "timeoutSeconds": 300
+        "timeoutSeconds": 120
       },
       "delivery": {
-        "mode": "none"
+        "channel": "discord",
+        "mode": "announce",
+        "to": "1475989291036311716"
       },
       "state": {
-        "nextRunAtMs": 1772269200000,
-        "lastRunAtMs": 1772182803673,
+        "nextRunAtMs": 1772975489557,
+        "lastRunAtMs": 1772889089557,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 153763,
-        "lastDelivered": false,
-        "lastDeliveryStatus": "not-delivered",
+        "lastDurationMs": 19250,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "c5d86e1e-fdf6-41b0-933d-6567632ab765",
+      "agentId": "main",
+      "sessionKey": "agent:main:discord:channel:1475989291036311716",
+      "name": "LinkedIn Reply Monitor - Manish Kapil QA/AI Post",
+      "enabled": true,
+      "createdAtMs": 1772885280894,
+      "updatedAtMs": 1772885280894,
+      "schedule": {
+        "everyMs": 86400000,
+        "kind": "every",
+        "anchorMs": 1772885280894
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Check the LinkedIn post at https://www.linkedin.com/posts/manish-kapil-5612496_will-ai-replace-qa-roles-in-japans-insurance-activity-7436009648362672128-sXT9 for any replies to my comment about 'QA as value stream risk intelligence function' in SAFe context. Use the Chrome browser relay (profile=chrome) to access the page with logged-in session. If Manish Kapil, Satyaprakash Singh, or others have responded, summarize the responses and post to #linkedin channel. If no new responses, do nothing.",
+        "model": "zai/glm-4.7",
+        "timeoutSeconds": 120
+      },
+      "delivery": {
+        "channel": "discord",
+        "mode": "announce",
+        "to": "1475989291036311716"
+      },
+      "state": {
+        "nextRunAtMs": 1772971680894
       }
     }
   ]
