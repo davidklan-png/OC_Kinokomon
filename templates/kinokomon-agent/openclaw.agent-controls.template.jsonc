@@ -1,0 +1,60 @@
+{
+  // Redacted template for Kinokomon-style agent controls.
+  // Apply to the real runtime config, not directly from this repo.
+  "agents": {
+    "defaults": {
+      "userTimezone": "Asia/Tokyo",
+      "timeFormat": "24",
+      "thinkingDefault": "medium",
+      "verboseDefault": "off",
+      "elevatedDefault": "off",
+      "timeoutSeconds": 900
+    }
+  },
+  "tools": {
+    "elevated": {
+      "enabled": true,
+      "allowFrom": {
+        "discord": ["<OWNER_DISCORD_USER_ID>"]
+      }
+    },
+    "loopDetection": {
+      "enabled": true,
+      "historySize": 30,
+      "warningThreshold": 8,
+      "criticalThreshold": 14,
+      "globalCircuitBreakerThreshold": 20,
+      "detectors": {
+        "genericRepeat": true,
+        "knownPollNoProgress": true,
+        "pingPong": true
+      }
+    }
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "bootstrap-extra-files": {
+          "enabled": true,
+          "patterns": [
+            "00-System/AGENT_AUTONOMY.md",
+            "00-System/AGENT_TROUBLESHOOTING.md"
+          ]
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true,
+          "messages": 20
+        },
+        "kinokomon-debug-snapshot": {
+          "enabled": true,
+          "logFile": ".openclaw/debug/kinokomon-agent-events.jsonl",
+          "maxBodyChars": 1200
+        }
+      }
+    }
+  }
+}
