@@ -18,6 +18,8 @@ agents/main/agent/models.json
 agents/main/sessions/*.jsonl
 agents/main/sessions/*.jsonl.deleted.*
 agents/main/sessions/*.jsonl.lock
+agents/main/sessions/*.jsonl.reset.*
+agents/main/sessions/sessions.json
 credentials/
 devices/
 subagents/
@@ -25,3 +27,15 @@ agents/main/qmd/
 browser/
 media/browser/
 media/inbound/*.txt
+media/inbound/*.png
+media/inbound/*.ogg
+media/inbound/*.jpg
+media/inbound/*.jpeg
+media/inbound/*.webp
+media/inbound/*.mp4
+media/inbound/*.mp3
+delivery-queue/
+cron/jobs.json.bak
+agents/bountymon/
+agents/main/sessions/sessions.json
+cron/jobs.json.bak.*

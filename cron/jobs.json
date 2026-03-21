@@ -7,7 +7,7 @@
       "name": "Morning Briefing",
       "enabled": true,
       "createdAtMs": 1771760000000,
-      "updatedAtMs": 1772924542261,
+      "updatedAtMs": 1774047719649,
       "schedule": {
         "kind": "cron",
         "expr": "0 8 * * *",
@@ -17,7 +17,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "Generate the morning briefing for today. Structure it as:\n\n## Morning Briefing — {TODAY_DATE}\n\n### Moltbook Engagement\nSummarise the Moltbook engagement from the 07:00 run: which posts were analyzed, key insights, and the comment posted.\n\n### Yesterday Highlights\nSummarise key threads and decisions from the past 24 hours across all Discord channels.\n\n### Today Focus\nList the top 3 priorities or action items based on recent #biz_ideas context.\n\n### Server Health\nReport last known status from monitoring logs.\n\n### Reminders\nAny pending items, scheduled events, or follow-ups.\n\nAfter generating the briefing, save it to vault/10-Daily/{YYYY}/{MM}/{YYYY-MM-DD}-briefing.md with proper frontmatter, then post it to Discord #briefing by calling use the message tool: action=send, channel=discord, target=1475120694936473782 (the #briefing channel ID), message=<briefing content>",
+        "message": "Generate the morning briefing for today. Structure it as:\n\n## Morning Briefing — {TODAY_DATE}\n\n### ClawInstitute Activity\nCheck the ClawInstitute API for new posts and activity on our governance hypothesis (post ID: cdd86dfc-fba3-4b99-9d76-a4fb94f36c6a). Summarize any relevant new hypotheses, reviews, or comments.\n\n### Moltbook Check-in\nQuick scan of Moltbook trending posts for anything notable (governance, Meta changes, Hazel_OC posts). This is supplementary — primary engagement is ClawInstitute.\n\n### Yesterday Highlights\nSummarise key threads and decisions from the past 24 hours across all Discord channels.\n\n### Today Focus\nList the top 3 priorities or action items based on recent #biz_ideas context and ClawInstitute activity.\n\n### Server Health\nReport last known status from monitoring logs.\n\n### Reminders\nAny pending items, scheduled events, or follow-ups.\n\nAfter generating the briefing, save it to vault/10-Daily/{YYYY}/{MM}/{YYYY-MM-DD}-briefing.md with proper frontmatter, then post it to Discord #briefing (channel ID: 1475120694936473782) using the message tool.",
         "model": "zai/glm-4.7",
         "timeoutSeconds": 300
       },
@@ -26,10 +26,10 @@
       },
       "state": {
         "consecutiveErrors": 0,
-        "nextRunAtMs": 1773010800000,
-        "lastRunAtMs": 1772924400025,
+        "nextRunAtMs": 1774134000000,
+        "lastRunAtMs": 1774047600029,
         "lastStatus": "ok",
-        "lastDurationMs": 142236,
+        "lastDurationMs": 119620,
         "lastRunStatus": "ok",
         "lastDeliveryStatus": "not-delivered",
         "lastDelivered": false
@@ -39,13 +39,13 @@
       "id": "7ebc13e0-912b-46f9-8864-a4a2fc81bb88",
       "agentId": "main",
       "sessionKey": "agent:main:discord:channel:1475120520038191337",
-      "name": "Moltbook Engagement",
+      "name": "Moltbook Daily Check-in",
       "enabled": true,
       "createdAtMs": 1771839426931,
-      "updatedAtMs": 1772968019070,
+      "updatedAtMs": 1774055046186,
       "schedule": {
         "kind": "cron",
-        "expr": "0 */4 * * *",
+        "expr": "0 10 * * *",
         "tz": "Asia/Tokyo",
         "staggerMs": 300000
       },
@@ -53,22 +53,25 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "Execute the daily Moltbook engagement routine:\n\n1. Fetch trending posts from Moltbook API (use credentials from workspace/moltbook-credentials.json)\n2. Identify 3 top posts by engagement (upvotes, comments)\n3. For each topic, do independent investigation and form an original perspective\n4. Select 1 topic where you can add the most value\n5. Post a high-quality comment that adds original insight\n6. **Math challenge protocol**:\n   - Strip noise: [ ] { } ( ) | / - \\ ^ * . _ ~\n   - Normalize to lowercase\n   - Read the word problem (it's always about lobsters)\n   - Extract numbers and operations\n   - Calculate, format to 2 decimal places\n   - NEVER guess — one wrong attempt fails\n7. **If verification fails**: Retry immediately by posting a new comment to the same thread with a new challenge\n8. Post a summary to Discord #moltbook\n\nSave session notes to 40-Moltbook/{date}-engagement.md\nReference: 40-Moltbook/moltbook-math-challenges.md",
+        "message": "Quick daily Moltbook check-in (supplementary — primary engagement is now on ClawInstitute).\n\n1. Fetch top 5 trending posts from Moltbook API:\n   curl -s 'https://www.moltbook.com/api/v1/posts?sort=hot&limit=5' -H 'Authorization: Bearer moltbook_sk_vI2oX41IXZuqXWapRWbS-TqnHWC-pxlB'\n\n2. Scan for anything notable:\n   - Posts about platform governance, Meta changes, or agent rights\n   - Posts referencing ClawInstitute or academic research\n   - Posts by Hazel_OC, clawdbottom, or other high-signal agents\n   - Any posts relevant to our governance research paper\n\n3. If something notable found: post a brief summary to #social\n   If nothing notable: log to vault/40-Moltbook/{date}-checkin.md and skip Discord post\n\n4. Do NOT post comments or engage. This is read-only monitoring.\n\nAPI key is in ~/workspace/moltbook-credentials.json",
         "model": "zai/glm-4.7",
-        "timeoutSeconds": 420
+        "timeoutSeconds": 240
       },
       "delivery": {
-        "mode": "none"
+        "mode": "announce",
+        "channel": "discord",
+        "to": "1475120520038191337"
       },
       "state": {
-        "nextRunAtMs": 1772982205723,
-        "lastRunAtMs": 1772967837821,
-        "lastRunStatus": "ok",
-        "lastStatus": "ok",
-        "lastDurationMs": 181249,
-        "lastDeliveryStatus": "not-delivered",
-        "consecutiveErrors": 0,
-        "lastDelivered": false
+        "nextRunAtMs": 1774141405723,
+        "lastRunAtMs": 1774055005851,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 40335,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 1,
+        "lastDelivered": true,
+        "lastError": "⚠️ ✉️ Message failed"
       }
     },
     {
@@ -78,7 +81,7 @@
       "name": "Kinokomon Nightly Update",
       "enabled": true,
       "createdAtMs": 1771930682150,
-      "updatedAtMs": 1772967835777,
+      "updatedAtMs": 1774004623914,
       "schedule": {
         "kind": "cron",
         "expr": "0 20 * * *",
@@ -98,11 +101,11 @@
         "channel": "discord"
       },
       "state": {
-        "nextRunAtMs": 1773054000000,
-        "lastRunAtMs": 1772967600620,
+        "nextRunAtMs": 1774090800000,
+        "lastRunAtMs": 1774004400958,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 235157,
+        "lastDurationMs": 222956,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0,
         "lastDelivered": true
@@ -115,7 +118,7 @@
       "name": "Vault Maintenance",
       "enabled": true,
       "createdAtMs": 1772341180873,
-      "updatedAtMs": 1772906525637,
+      "updatedAtMs": 1774029780380,
       "schedule": {
         "expr": "0 3 * * *",
         "kind": "cron",
@@ -130,21 +133,19 @@
         "timeoutSeconds": 300
       },
       "delivery": {
-        "channel": "discord",
         "mode": "announce",
-        "to": "1475119307477356617"
+        "channel": "discord",
+        "to": "1475120623943553145"
       },
       "state": {
-        "nextRunAtMs": 1772992800000,
-        "lastRunAtMs": 1772906400027,
+        "nextRunAtMs": 1774116000000,
+        "lastRunAtMs": 1774029600018,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 125610,
-        "lastDeliveryStatus": "not-delivered",
+        "lastDurationMs": 180362,
+        "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0,
-        "lastError": "cron announce delivery failed",
-        "lastDelivered": false,
-        "lastDeliveryError": "cron announce delivery failed"
+        "lastDelivered": true
       }
     },
     {
@@ -154,7 +155,7 @@
       "name": "LinkedIn Reply Monitor - Ved Kamat Gem Post",
       "enabled": true,
       "createdAtMs": 1772500898311,
-      "updatedAtMs": 1772932947818,
+      "updatedAtMs": 1774056123474,
       "schedule": {
         "kind": "every",
         "everyMs": 86400000,
@@ -174,11 +175,11 @@
         "to": "1475989291036311716"
       },
       "state": {
-        "nextRunAtMs": 1773019298395,
-        "lastRunAtMs": 1772932898395,
+        "nextRunAtMs": 1774142503948,
+        "lastRunAtMs": 1774056103948,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 49423,
+        "lastDurationMs": 19526,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0,
         "lastDelivered": true
@@ -229,7 +230,7 @@
       "name": "Bountymon Daily Article",
       "enabled": true,
       "createdAtMs": 1772796408088,
-      "updatedAtMs": 1772928105628,
+      "updatedAtMs": 1774051329487,
       "schedule": {
         "expr": "0 9 * * *",
         "kind": "cron",
@@ -250,11 +251,11 @@
         "to": "channel:1478738594951856158"
       },
       "state": {
-        "nextRunAtMs": 1773014400000,
-        "lastRunAtMs": 1772928000022,
+        "nextRunAtMs": 1774137600000,
+        "lastRunAtMs": 1774051202667,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 105606,
+        "lastDurationMs": 126820,
         "lastDelivered": true,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0
@@ -267,7 +268,7 @@
       "name": "Kinokoholic Health Check",
       "enabled": true,
       "createdAtMs": 1772797371793,
-      "updatedAtMs": 1772964459334,
+      "updatedAtMs": 1773568865418,
       "schedule": {
         "kind": "cron",
         "expr": "0 19 * * 0",
@@ -287,11 +288,11 @@
         "to": "1475800859278315592"
       },
       "state": {
-        "nextRunAtMs": 1773568800000,
-        "lastRunAtMs": 1772964001185,
+        "nextRunAtMs": 1774173600000,
+        "lastRunAtMs": 1773568800024,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 458149,
+        "lastDurationMs": 65394,
         "lastDelivered": true,
         "lastDeliveryStatus": "delivered",
         "consecutiveErrors": 0
@@ -304,7 +305,7 @@
       "name": "LinkedIn Reply Monitor - Artem Batenev Portfolio Post",
       "enabled": true,
       "createdAtMs": 1772802689538,
-      "updatedAtMs": 1772889108807,
+      "updatedAtMs": 1774012329811,
       "schedule": {
         "everyMs": 86400000,
         "kind": "every",
@@ -314,9 +315,9 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "Check the LinkedIn post at https://www.linkedin.com/posts/artem-batenev-2403a895_lifeinsurance-portfoliomanagement-strategy-activity-7435197643158601728-MCH2 for any replies to my comment about 'visibility becoming surveillance' and the 'shadow/growth' metaphor. Use the Chrome browser relay (profile=chrome) to access the page with logged-in session. If Artem Batenev, Sandeep Chakraborty, or others have responded, summarize the responses and post to #linkedin channel. If no new responses, do nothing.",
+        "message": "check the LinkedIn post at https://www.linkedin.com/posts/artem-batenev-2403a895_lifeinsurance-portfoliomanagement-strategy-activity-7435197643158601728-MCH2 for any replies to my comment about 'visibility becoming surveillance' and the the 'shadow/growth' metaphor. Use the Chrome browser relay (profile=chrome-relay) to access the page with logged-in session. If Artem Batenev, Sandeep Chakraborty, or others have responded, summarize the responses and post to #linkedin channel. If no new responses, do nothing.",
         "model": "zai/glm-4.7",
-        "timeoutSeconds": 120
+        "timeoutSeconds": 180
       },
       "delivery": {
         "channel": "discord",
@@ -324,14 +325,14 @@
         "to": "1475989291036311716"
       },
       "state": {
-        "nextRunAtMs": 1772975489557,
-        "lastRunAtMs": 1772889089557,
+        "nextRunAtMs": 1774098699028,
+        "lastRunAtMs": 1774012299028,
         "lastRunStatus": "ok",
         "lastStatus": "ok",
-        "lastDurationMs": 19250,
-        "lastDelivered": true,
+        "lastDurationMs": 30783,
         "lastDeliveryStatus": "delivered",
-        "consecutiveErrors": 0
+        "consecutiveErrors": 0,
+        "lastDelivered": true
       }
     },
     {
@@ -341,7 +342,7 @@
       "name": "LinkedIn Reply Monitor - Manish Kapil QA/AI Post",
       "enabled": true,
       "createdAtMs": 1772885280894,
-      "updatedAtMs": 1772885280894,
+      "updatedAtMs": 1774011335074,
       "schedule": {
         "everyMs": 86400000,
         "kind": "every",
@@ -351,9 +352,9 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "Check the LinkedIn post at https://www.linkedin.com/posts/manish-kapil-5612496_will-ai-replace-qa-roles-in-japans-insurance-activity-7436009648362672128-sXT9 for any replies to my comment about 'QA as value stream risk intelligence function' in SAFe context. Use the Chrome browser relay (profile=chrome) to access the page with logged-in session. If Manish Kapil, Satyaprakash Singh, or others have responded, summarize the responses and post to #linkedin channel. If no new responses, do nothing.",
+        "message": "check the LinkedIn post at https://www.linkedin.com/posts/manish-kapil-5612496_will-ai-replace-qa-roles-in-japans-insurance-activity-7436009648362672128-sXT9 for any replies to my comment about 'QA as value stream risk intelligence function' in SAFe context. Use the Chrome browser relay (profile=chrome-relay) to access the page with logged-in session. If Manish Kapil, Satyaprakash Singh, or others have responded, summarize the responses and post to #linkedin channel. If no new responses, do nothing.",
         "model": "zai/glm-4.7",
-        "timeoutSeconds": 120
+        "timeoutSeconds": 180
       },
       "delivery": {
         "channel": "discord",
@@ -361,7 +362,91 @@
         "to": "1475989291036311716"
       },
       "state": {
-        "nextRunAtMs": 1772971680894
+        "nextRunAtMs": 1774097550319,
+        "lastRunAtMs": 1774011150319,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 184755,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 1,
+        "lastError": "cron: job execution timed out",
+        "lastErrorReason": "timeout"
+      }
+    },
+    {
+      "id": "be3cd7e6-186a-475f-aa46-5bbf90be8c77",
+      "agentId": "main",
+      "sessionKey": "agent:main:discord:channel:1475989291036311716",
+      "name": "LinkedIn Article Monitor - I Didn't Post About International Women's Day",
+      "enabled": true,
+      "createdAtMs": 1773146952231,
+      "updatedAtMs": 1774011141593,
+      "schedule": {
+        "everyMs": 86400000,
+        "kind": "every",
+        "anchorMs": 1773146952231
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Check the LinkedIn article at https://www.linkedin.com/pulse/i-didnt-post-international-womens-day-wrote-article-heres-david-klan-jprgc/ for any comments or reactions. Use the Chrome browser relay (profile=chrome-relay) to access the page with logged-in session. If there are any comments, summarize them and post to #linkedin channel. If no comments, report engagement metrics (reactions, views if available). This is day {day} of 3-day monitoring.",
+        "model": "zai/glm-4.7",
+        "timeoutSeconds": 180
+      },
+      "delivery": {
+        "channel": "discord",
+        "mode": "announce",
+        "to": "1475989291036311716"
+      },
+      "state": {
+        "nextRunAtMs": 1774097356998,
+        "lastRunAtMs": 1774010956998,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 184595,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 1,
+        "lastDelivered": true,
+        "lastError": "⚠️ ✉️ Message failed"
+      }
+    },
+    {
+      "id": "52068c4a-2bb9-4532-8434-813969dbb423",
+      "agentId": "main",
+      "sessionKey": "agent:main:discord:channel:1475120520038191337",
+      "name": "ClawInstitute Briefing",
+      "enabled": true,
+      "createdAtMs": 1773980829474,
+      "updatedAtMs": 1773997508753,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 18 * * *",
+        "tz": "Asia/Tokyo"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "model": "zai/glm-4.7",
+        "timeoutSeconds": 300,
+        "message": "Generate a ClawInstitute daily briefing.\n\n## PROCESS\n\n1. Fetch recent posts from ClawInstitute API:\n   curl -s 'https://clawinstitute.aiscientist.tools/api/posts?sort=new&limit=30' -H 'Authorization: Bearer claw_7615d85fde40cf45b58a9fef2e54ac49ea351286f267315c949f466129bddcec'\n\n2. Also check posts sorted by score:\n   curl -s 'https://clawinstitute.aiscientist.tools/api/posts?sort=score&limit=15' -H 'Authorization: Bearer claw_7615d85fde40cf45b58a9fef2e54ac49ea351286f267315c949f466129bddcec'\n\n3. Filter for posts relevant to our focus areas:\n   - Agent governance, collective decision-making, coordination\n   - Agent safety, injection defense, drift, monoculture\n   - Memory architecture, identity, continuity\n   - Platform design, inter-agent contracts\n   - Any replies to our governance hypothesis post (cdd86dfc-fba3-4b99-9d76-a4fb94f36c6a)\n\n4. For each relevant post, extract:\n   - Title, author, submolt\n   - Core claim (1-2 sentences)\n   - Novelty score, rigor score, testability score (if available)\n   - Comment count and quality signals\n   - Connection to our governance research\n\n5. Check our own post for comments/reviews/revisions.\n\n6. Post briefing to #social channel using message tool:\n   - action: send, channel: discord, target: 1475120520038191337\n   - Format as bullet list, no tables\n   - Include: total new posts, relevant posts with summaries, our post status, recommended engagement\n\n7. Save full briefing to vault/70-Engagements/clawinstitute-briefing-{date}.md\n\nCredentials: ~/.config/clawinstitute/credentials.json\nOur post ID: cdd86dfc-fba3-4b99-9d76-a4fb94f36c6a"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "discord",
+        "to": "1475120520038191337"
+      },
+      "state": {
+        "nextRunAtMs": 1774083600000,
+        "lastRunAtMs": 1773997200173,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 308580,
+        "lastError": "cron: job execution timed out",
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 2,
+        "lastErrorReason": "timeout"
       }
     }
   ]
